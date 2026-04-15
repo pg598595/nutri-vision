@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "nutri-vision",
-    "slug": "nutri-vision",
+    "name": "Calorix",
+    "slug": "calorix",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
