@@ -17,5 +17,6 @@ export function useAppTheme() {
     progressBg: 'rgba(255,255,255,0.3)',
     btnDisabled: isDark ? '#333333' : 'rgba(255,255,255,0.4)',
     bottomSheet: isDark ? '#1C1C1E' : '#FFFFFF',
+    cardOutline: isDark ? '#2A2A2A' : '#F0F0F0',
   };
 }

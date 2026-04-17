@@ -1,17 +1,17 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Platform, StatusBar } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, StatusBar } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';  // ✅ Bug fix #2
 import { useStore } from '../store/useStore';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useAppTheme } from '../theme/useAppTheme';
 
 export default function ProfileScreen({ navigation }) {
-  const { profile, resetDailyLog, setProfile } = useStore();
+  const { profile, resetAll } = useStore();
   const THEME = useAppTheme();
   const styles = getStyles(THEME);
 
   const handleLogout = () => {
-    resetDailyLog();
-    setProfile(null);
+    resetAll();
   };
 
   const workouts = {
@@ -41,6 +41,12 @@ export default function ProfileScreen({ navigation }) {
           </View>
           <Text style={styles.name}>Your Profile</Text>
           <Text style={styles.meta}>Goal: {profile?.goal}</Text>
+          {profile?.targetKg > 0 && profile?.timelineWeeks && (
+            <Text style={styles.metaSub}>
+              {profile.targetKg} kg in {profile.timelineWeeks < 52 ? `${profile.timelineWeeks} weeks` : '1 year'}
+              {'  •  '}{profile.targetCalories?.toLocaleString()} kcal/day
+            </Text>
+          )}
         </View>
 
         <Text style={styles.sectionTitle}>Suggested Workouts</Text>
@@ -61,7 +67,8 @@ export default function ProfileScreen({ navigation }) {
 
         <Text style={styles.sectionTitle}>Settings</Text>
         <TouchableOpacity style={styles.settingBtn} onPress={handleLogout}>
-          <Text style={styles.logoutText}>Reset Profile Progress</Text>
+          <FontAwesome5 name="redo" size={14} color="#E36A6A" style={{ marginRight: 8 }} />
+          <Text style={styles.logoutText}>Reset Profile &amp; Start Over</Text>
         </TouchableOpacity>
 
       </ScrollView>
@@ -76,6 +83,7 @@ const getStyles = (THEME) => StyleSheet.create({
   avatar: { width: 90, height: 90, borderRadius: 45, backgroundColor: THEME.primary, justifyContent: 'center', alignItems: 'center', marginBottom: 15 },
   name: { fontSize: 24, fontWeight: 'bold', color: THEME.textMain },
   meta: { fontSize: 16, color: THEME.textSub, marginTop: 5, fontWeight: '500' },
+  metaSub: { fontSize: 13, color: THEME.primary, marginTop: 4, fontWeight: '600' },
   sectionTitle: { fontSize: 18, fontWeight: 'bold', color: THEME.textMain, marginBottom: 15, marginTop: 10 },
   workoutCard: { backgroundColor: THEME.card, padding: 20, borderRadius: 20, flexDirection: 'row', alignItems: 'center', marginBottom: 15, borderWidth: 1, borderColor: THEME.border },
   workoutIconContainer: { width: 50, height: 50, borderRadius: 16, backgroundColor: THEME.iconBg, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
